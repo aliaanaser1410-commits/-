@@ -200,7 +200,7 @@ def get_smart_bot_response(user_input):
         except Exception:
             pass
     if api_key:
-        model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
+        model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash-lite")
         req = urllib.request.Request(
             f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
             data=json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8"),
