@@ -1,0 +1,22 @@
+# تشغيل المساعد الذكي
+
+المساعد يستخدم Gemini API، ومفتاحه يُقرأ على الخادم من ملف الأسرار المحلي أو من متغير البيئة.
+
+1. أنشئ مفتاح Gemini API من [Google AI Studio](https://aistudio.google.com/app/apikey).
+2. انسخ نموذج الإعداد:
+
+   ```powershell
+   Copy-Item .streamlit/secrets.toml.example .streamlit/secrets.toml
+   ```
+
+3. افتح `.streamlit/secrets.toml` واستبدل `paste-your-key-here` بالمفتاح. لا ترسل المفتاح في المحادثة ولا تضفه إلى Git؛ الملف مستثنى في `.gitignore`.
+4. شغّل التطبيق من مجلد المشروع:
+
+   ```powershell
+   py -3 -m pip install -r requirements.txt
+   py -3 -m streamlit run main.py
+   ```
+
+الموديل الافتراضي `gemini-3.5-flash-lite`. يمكن تغييره بمتغير البيئة `GEMINI_MODEL`. يقتصر المساعد على التخطيط والمذاكرة والمواد والامتحانات وإدارة الضغط وشرح أدوات التطبيق.
+
+من زر المساعد العائم يمكن رفع حتى 5 ملفات (PDF أو TXT أو MD أو CSV أو DOCX أو PPTX)، بحد أقصى 5 MB للملف. يقرأ المساعد النص المستخرج منها ويستخدمه للإجابة أو التلخيص أو الشرح أو إعداد أسئلة. يُرسل النص المستخرج إلى Gemini عند السؤال؛ والملفات لا تُحفظ في قاعدة بيانات التطبيق. ملفات PDF المصورة التي تحتاج OCR لا تُقرأ حاليًا.
